@@ -1,0 +1,228 @@
+.app {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- top bar ---------- */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 12px clamp(14px, 2vw, 28px);
+  background: var(--panel);
+  border-bottom: 4px solid var(--ink);
+  box-shadow: 0 4px 0 0 var(--line);
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+}
+.logo-main {
+  font-family: var(--px);
+  font-size: 16px;
+  color: var(--gold);
+  text-shadow: 3px 3px 0 #a3231f, 0 0 0 var(--ink);
+  letter-spacing: 1px;
+}
+
+.level-box {
+  flex: 1;
+  max-width: 360px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.lvl-badge {
+  flex: none;
+  padding: 8px 10px;
+  font-family: var(--px);
+  font-size: 11px;
+  color: var(--ink);
+  background: var(--purple);
+  box-shadow: var(--frame), inset 0 -4px 0 0 #6b3fd6, inset 0 4px 0 0 #c9b0ff;
+}
+.xp-bar {
+  flex: 1;
+  height: 20px;
+  background: var(--ink);
+  box-shadow: var(--frame);
+  overflow: hidden;
+}
+.xp-bar i {
+  display: block;
+  height: 100%;
+  background: var(--purple);
+  box-shadow: inset 0 6px 0 0 #c9b0ff;
+  transition: width 0.3s steps(6);
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-left: auto;
+  flex: none;
+}
+.coins {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 16px;
+  background: var(--ink);
+  box-shadow: var(--frame), inset 0 0 0 4px #3a2a0a;
+}
+.coins-val {
+  font-family: var(--px);
+  font-size: 15px;
+  color: var(--gold);
+  min-width: 2ch;
+  animation: coinBump 0.2s steps(2);
+}
+@keyframes coinBump {
+  0% {
+    transform: translateY(-4px);
+    color: #fff;
+  }
+}
+
+/* ---------- main layout ---------- */
+.layout {
+  flex: 1;
+  width: 100%;
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: clamp(16px, 2vw, 28px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(380px, 450px);
+  gap: clamp(20px, 2.4vw, 32px);
+  align-items: start;
+}
+.main-col {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+
+/* ---------- side panel ---------- */
+.side {
+  position: sticky;
+  top: 16px;
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - 128px);
+  min-height: 460px;
+  background: var(--panel);
+  box-shadow: var(--frame), var(--bevel);
+}
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  flex: none;
+  background: var(--ink);
+  gap: 4px;
+  padding: 4px 4px 0;
+}
+.tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 64px;
+  padding: 8px 2px;
+  color: var(--muted);
+  background: var(--panel);
+  opacity: 0.7;
+}
+.tab-label {
+  font-family: var(--px);
+  font-size: 8px;
+}
+.tab:hover {
+  opacity: 1;
+}
+.tab.active {
+  opacity: 1;
+  color: var(--gold);
+  background: var(--panel-2);
+  box-shadow: inset 0 4px 0 0 var(--gold);
+}
+.tab-dot {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 10px;
+  height: 10px;
+  background: var(--green);
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0.2;
+  }
+}
+.side-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 1020px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .side {
+    position: relative;
+    top: 0;
+    height: auto;
+    min-height: 0;
+  }
+  .tabs {
+    position: sticky;
+    top: 0;
+    z-index: 15;
+  }
+  .side-scroll {
+    overflow: visible;
+  }
+}
+
+@media (max-width: 720px) {
+  .topbar {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 10px 14px;
+  }
+  .logo-main {
+    font-size: 12px;
+  }
+  .level-box {
+    order: 3;
+    flex-basis: 100%;
+    max-width: none;
+  }
+  .coins {
+    height: 46px;
+    padding: 0 12px;
+  }
+  .coins-val {
+    font-size: 13px;
+  }
+  .icon-btn {
+    width: 46px;
+    height: 46px;
+  }
+  .topbar-right {
+    gap: 12px;
+  }
+}
