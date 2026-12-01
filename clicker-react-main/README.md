@@ -10,6 +10,10 @@ npm run dev      # http://localhost:5173
 npm run build    # production build in dist/
 ```
 
+## Deploy
+This project is published by the parent repository's GitHub Actions workflow at
+`https://nuralliyevv.github.io/React/clicker-react-main/` whenever changes are pushed to `main`.
+
 ## Controls
 - Click / tap the arena, or press **SPACE**, to attack.
 - **1 / 2 / 3** cast Fire Strike, Lightning Bolt, Meteor.

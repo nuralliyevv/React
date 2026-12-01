@@ -66,18 +66,26 @@ jobs:
           npm ci
           npm run build
 
+      - name: Install and build Clicker RPG
+        working-directory: clicker-react-main
+        run: |
+          npm ci
+          npm run build
+
       - name: Prepare deployment files
         run: |
           mkdir -p site/task3
           mkdir -p site/task4
           mkdir -p site/task5
           mkdir -p site/midterm
+          mkdir -p site/clicker-react-main
 
           cp -R task2/dist/. site/
           cp -R task3/dist/. site/task3/
           cp -R task4/dist/. site/task4/
           cp -R task5/dist/. site/task5/
           cp -R midterm/dist/. site/midterm/
+          cp -R clicker-react-main/dist/. site/clicker-react-main/
 
           node task5/scripts/create-root-fallback.mjs site/404.html
           touch site/.nojekyll
