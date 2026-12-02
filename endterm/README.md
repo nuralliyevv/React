@@ -60,6 +60,6 @@ Model schemas are documented next to the API in `src/services/gardenApi.js`:
 
 ## Deploy
 
-The app and catalog API are configured for Vercel. Import the repository, add the Firebase `VITE_FIREBASE_*` environment variables, and deploy; `vercel.json` sets the build output and SPA routing. The API functions under `api/` are deployed alongside the app. Firebase Hosting can host the frontend, but the catalog API functions must also be deployed to a compatible serverless host. HTTPS is required for service workers and PWA installation.
+The repository's GitHub Pages workflow publishes this app at `https://nuralliyevv.github.io/React/endterm/`. The GitHub Pages build uses the Promise-based catalog Fake API because Pages does not run the Vercel Functions in `api/`. Add the six `VITE_FIREBASE_*` values as GitHub repository variables for Firebase Authentication and Firestore to work in the deployed build. Add `nuralliyevv.github.io` to Firebase Authentication's authorized domains and publish `firestore.rules`.
 
-Before submission, configure Firebase, add the deployed hostname to Firebase’s authorized domains, and configure the route rewrite. This project does not yet have a public deployment URL; deploy it through your hosting account.
+The app and serverless catalog endpoints can also be deployed together on Vercel. `vercel.json` sets the build output and SPA routing, and the `api/` functions provide separate list and detail endpoints. Firebase Hosting can host the frontend, but those API functions must also run on a compatible serverless host. HTTPS is required for service workers and PWA installation.

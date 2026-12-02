@@ -1,5 +1,8 @@
 const CACHE = 'urban-garden-shell-v1';
-const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/sprout.svg', '/offline.html'];
+const BASE_URL = self.registration.scope;
+const SHELL = ['', 'index.html', 'manifest.webmanifest', 'sprout.svg', 'offline.html'].map((path) =>
+  new URL(path, BASE_URL).toString(),
+);
 self.addEventListener('install', (event) =>
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL))),
 );
@@ -22,10 +25,14 @@ self.addEventListener('fetch', (event) => {
       fetch(request)
         .then((response) => {
           const copy = response.clone();
-          caches.open(CACHE).then((cache) => cache.put('/index.html', copy));
+          caches.open(CACHE).then((cache) => cache.put(new URL('index.html', BASE_URL), copy));
           return response;
         })
-        .catch(async () => (await caches.match('/index.html')) || caches.match('/offline.html')),
+        .catch(
+          async () =>
+            (await caches.match(new URL('index.html', BASE_URL))) ||
+            caches.match(new URL('offline.html', BASE_URL)),
+        ),
     );
   else if (url.pathname.startsWith('/api/'))
     event.respondWith(

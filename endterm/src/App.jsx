@@ -19,7 +19,7 @@ const Offline = lazy(() => import('./pages/Offline.jsx'));
 function Shell() {
   useEffect(() => {
     if ('serviceWorker' in navigator && import.meta.env.PROD)
-      navigator.serviceWorker.register('/sw.js').catch(() => {});
+      navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch(() => {});
   }, []);
   return (
     <Suspense fallback={<Loading />}>
@@ -45,7 +45,7 @@ function Shell() {
 }
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <AuthProvider>
         <Shell />
       </AuthProvider>

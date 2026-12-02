@@ -60,6 +60,20 @@ jobs:
           npm ci
           npm run build
 
+      - name: Install and build Endterm
+        working-directory: endterm
+        env:
+          VITE_GITHUB_PAGES: "true"
+          VITE_FIREBASE_API_KEY: \${{ vars.VITE_FIREBASE_API_KEY }}
+          VITE_FIREBASE_AUTH_DOMAIN: \${{ vars.VITE_FIREBASE_AUTH_DOMAIN }}
+          VITE_FIREBASE_PROJECT_ID: \${{ vars.VITE_FIREBASE_PROJECT_ID }}
+          VITE_FIREBASE_STORAGE_BUCKET: \${{ vars.VITE_FIREBASE_STORAGE_BUCKET }}
+          VITE_FIREBASE_MESSAGING_SENDER_ID: \${{ vars.VITE_FIREBASE_MESSAGING_SENDER_ID }}
+          VITE_FIREBASE_APP_ID: \${{ vars.VITE_FIREBASE_APP_ID }}
+        run: |
+          npm ci
+          npm run build
+
       - name: Install and build FitTrack
         working-directory: midterm
         run: |
@@ -77,6 +91,7 @@ jobs:
           mkdir -p site/task3
           mkdir -p site/task4
           mkdir -p site/task5
+          mkdir -p site/endterm
           mkdir -p site/midterm
           mkdir -p site/clicker-react-main
 
@@ -84,10 +99,11 @@ jobs:
           cp -R task3/dist/. site/task3/
           cp -R task4/dist/. site/task4/
           cp -R task5/dist/. site/task5/
+          cp -R endterm/dist/. site/endterm/
           cp -R midterm/dist/. site/midterm/
           cp -R clicker-react-main/dist/. site/clicker-react-main/
 
-          node task5/scripts/create-root-fallback.mjs site/404.html
+          node endterm/scripts/create-pages-fallback.mjs site/404.html
           touch site/.nojekyll
 
       - name: Upload production artifact

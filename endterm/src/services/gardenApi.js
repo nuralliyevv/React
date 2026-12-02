@@ -31,7 +31,8 @@ export const plantingSchema =
   'Planting { id, plantId, bedId, plantName, bedName, plantedAt, harvestAt, status, progress }';
 
 export async function listPlants(params = {}) {
-  if (import.meta.env.PROD && navigator.onLine) {
+  const useStaticFakeApi = import.meta.env.VITE_GITHUB_PAGES === 'true';
+  if (import.meta.env.PROD && !useStaticFakeApi && navigator.onLine) {
     const query = buildQuery(params);
     const response = await fetch(`/api/plants${query ? `?${query}` : ''}`);
     if (!response.ok) throw new Error('Could not load the plant catalog');
@@ -46,7 +47,8 @@ export async function listPlants(params = {}) {
 }
 
 export async function getPlant(id) {
-  if (import.meta.env.PROD && navigator.onLine) {
+  const useStaticFakeApi = import.meta.env.VITE_GITHUB_PAGES === 'true';
+  if (import.meta.env.PROD && !useStaticFakeApi && navigator.onLine) {
     const response = await fetch(`/api/plants/${encodeURIComponent(id)}`);
     if (response.status === 404) return null;
     if (!response.ok) throw new Error('Could not load this plant');
