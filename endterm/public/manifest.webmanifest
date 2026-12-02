@@ -1,0 +1,13 @@
+{
+  "name": "Urban Garden",
+  "short_name": "Garden",
+  "description": "Plan your plantings and track your harvest",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f7f7f0",
+  "theme_color": "#285c43",
+  "icons": [
+    { "src": "/sprout.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
